@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpium.tech - Sağlıklı Yaşam için İnovasyon ve Teknoloji</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0d9488;
+            --accent: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                              url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .section-title {
+            @apply text-3xl md:text-4xl font-bold text-gray-800 mb-4 text-center;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            @apply text-lg text-gray-600 mb-12 text-center max-w-3xl mx-auto;
+        }
+        
+        .card {
+            @apply bg-white rounded-xl shadow-lg overflow-hidden transition-all duration-300 hover:shadow-xl;
+        }
+        
+        .btn-primary {
+            @apply bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold inline-block transition-all;
+        }
+        
+        .btn-primary:hover {
+            @apply bg-blue-700 transform -translate-y-1 shadow-lg;
+        }
+        
+        .feature-icon {
+            @apply flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mx-auto mb-4;
+        }
+        
+        .testimonial-card {
+            @apply bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500;
+        }
+        
+        .stat-card {
+            @apply bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl shadow-sm text-center border border-blue-100;
+        }
+        
+        .nav-link {
+            @apply text-gray-700 hover:text-blue-600 transition relative py-2;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header / Navigasyon -->
+    <header id="header" class="bg-white backdrop-blur-md shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-gray-800">
+                    <a href="#" class="flex items-center">
+                        <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center mr-2">
+                            <i class="fas fa-heartbeat text-white text-xl"></i>
+                        </div>
+                        <span>Alpium<span class="text-blue-600">.tech</span></span>
+                    </a>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#hakkimizda" class="nav-link">Hakkımızda</a>
+                    <a href="#urunler" class="nav-link">Ürünler</a>
+                    <a href="#ozellikler" class="nav-link">Özellikler</a>
+                    <a href="#kurucumuz" class="nav-link">Kurucumuz</a>
+                    <a href="#iletisim" class="btn-primary">İletişim</a>
+                </nav>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-800 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobil Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="flex flex-col py-4">
+                <a href="#hakkimizda" class="py-3 px-6 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Hakkımızda</a>
+                <a href="#urunler" class="py-3 px-6 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Ürünler</a>
+                <a href="#ozellikler" class="py-3 px-6 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Özellikler</a>
+                <a href="#kurucumuz" class="py-3 px-6 text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition">Kurucumuz</a>
+                <a href="#iletisim" class="py-3 px-6 bg-blue-600 text-white font-semibold">İletişim</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana Karşılama (Hero) Bölümü -->
+    <main>
+        <section class="hero-bg text-white min-h-[80vh] flex items-center">
+            <div class="container mx-auto px-4 sm:px-6 py-20">
+                <div class="max-w-3xl mx-auto text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 animate-fade-in">
+                        Sağlıklı Yaşam için <span class="text-blue-400">İnovasyon</span> ve <span class="text-teal-300">Teknoloji</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-gray-200 mb-10 max-w-2xl mx-auto">
+                        Spor, sağlık ve hijyen alanlarında geleceği tasarlayan çözümler sunuyoruz.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center gap-4">
+                        <a href="#urunler" class="btn-primary px-8 py-4 text-lg">
+                            <i class="fas fa-box-open mr-2"></i>Ürünlerimizi Keşfedin
+                        </a>
+                        <a href="#iletisim" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg inline-block transition-all hover:bg-gray-100 hover:shadow-lg">
+                            <i class="fas fa-phone-alt mr-2"></i>İletişime Geçin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İstatistikler -->
+        <section class="py-12 bg-gradient-to-r from-blue-50 to-teal-50">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="stat-card">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">250+</div>
+                        <div class="text-gray-600">Mutlu Müşteri</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">12+</div>
+                        <div class="text-gray-600">Yenilikçi Ürün</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">98%</div>
+                        <div class="text-gray-600">Müşteri Memnuniyeti</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="text-4xl font-bold text-blue-600 mb-2">5</div>
+                        <div class="text-gray-600">Uzman Ekibimiz</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hakkımızda Bölümü -->
+        <section id="hakkimizda" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="section-title">Biz Kimiz?</h2>
+                <p class="section-subtitle">
+                    Alpium.tech olarak, bilimsel temellere dayanan uzmanlığımızı yenilikçi teknolojiyle birleştirerek, insanların daha sağlıklı, aktif ve güvenli bir yaşam sürmelerine yardımcı olmayı misyon edindik.
+                </p>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card p-8">
+                        <div class="feature-icon">
+                            <i class="fas fa-lightbulb text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">İnovasyon</h3>
+                        <p class="text-gray-600 text-center">
+                            Sektördeki en son trendleri ve teknolojileri takip ederek, kullanıcı odaklı ve fark yaratan ürünler geliştiriyoruz.
+                        </p>
+                    </div>
+                    
+                    <div class="card p-8">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-graduate text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Uzmanlık</h3>
+                        <p class="text-gray-600 text-center">
+                            Spor ve sağlık bilimlerindeki derin bilgi birikimimiz, tüm ürün ve hizmetlerimizin temelini oluşturur.
+                        </p>
+                    </div>
+                    
+                    <div class="card p-8">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 text-center">Güven</h3>
+                        <p class="text-gray-600 text-center">
+                            Kalite standartlarından ödün vermeden, hem performans hem de güvenlik açısından üst düzey çözümler sunarız.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ürünler Bölümü -->
+        <section id="urunler" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="section-title">Çözümlerimiz</h2>
+                <p class="section-subtitle">
+                    Hayatınıza sağlık, performans ve hijyen katmak için tasarladığımız yenilikçi ürün portföyümüzle tanışın.
+                </p>
+
+                <!-- Spor Aletleri ve Danışmanlık -->
+                <div class="flex flex-col md:flex-row items-center gap-12 mb-20">
+                    <div class="md:w-1/2">
+                        <div class="relative rounded-xl overflow-hidden shadow-xl">
+                            <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2069&auto=format&fit=crop" alt="Pilates yapan bir kadın" class="w-full h-auto">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                                <h4 class="text-white text-xl font-semibold">ErgoFit Pilates Seti</h4>
+                                <p class="text-blue-200">Profesyonel ev ve stüdyo kullanımı</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <span class="text-blue-600 font-semibold uppercase tracking-wider">SPOR & SAĞLIK</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-6">Yenilikçi Pilates ve Egzersiz Aletleri</h3>
+                        <p class="text-gray-600 mb-6 text-lg">
+                            Vücut ergonomisine ve hareket mekaniğine uygun olarak geliştirdiğimiz spor aletleri ile egzersiz deneyiminizi bir üst seviyeye taşıyın. 
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">İsviçre kalitesinde malzemeler</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">5 yıl garanti</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">Modüler tasarım ile kolay kurulum</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-gray-700">Uzman danışmanlık hizmeti</span>
+                            </li>
+                        </ul>
+                        <a href="#iletisim" class="btn-primary">
+                            <i class="fas fa-info-circle mr-2"></i>Daha Fazla Bilgi Alın
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Hijyen Teknolojileri -->
+                <div class="flex flex-col md:flex-row-reverse items-center gap-12">
+                    <div class="md:w-1/2">
+                        <div class="relative rounded-xl overflow-hidden shadow-xl">
+                            <img src="mesaferay.png" alt="mesafeRAY UV-C Dezenfeksiyon Cihazı" class="w-full h-auto">
+
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6">
+                                <h4 class="text-white text-xl font-semibold">mesafeRAY Pro</h4>
+                                <p class="text-teal-200">Akıllı dezenfeksiyon sistemi</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2">
+                        <span class="text-teal-600 font-semibold uppercase tracking-wider">HİJYEN TEKNOLOJİLERİ</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-6">mesafeRAY: Kimyasalsız Dezenfeksiyon</h3>
+                        <p class="text-gray-600 mb-6 text-lg">
+                            Temas noktalarındaki hijyen endişelerine son! Güvenli UV-C ışık teknolojisi ve yapay zeka ile nesne tanıma özelliğini birleştiren akıllı dezenfeksiyon sistemimiz.
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="flex items-start">
+                                <div class="bg-teal-100 text-teal-600 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-shield-virus text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">%99.9 Hijyen</h4>
+                                    <p class="text-gray-600 text-sm">Bakteri, virüs ve mantarları saniyeler içinde yok eder</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-teal-100 text-teal-600 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-brain text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Akıllı Optimizasyon</h4>
+                                    <p class="text-gray-600 text-sm">Nesneyi tanır, sterilizasyon süresini otomatik ayarlar</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-teal-100 text-teal-600 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-expand text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Geniş Kullanım Alanı</h4>
+                                    <p class="text-gray-600 text-sm">Mağazalar, ofisler, sağlık kuruluşları, oteller</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="bg-teal-100 text-teal-600 p-2 rounded-lg mr-4">
+                                    <i class="fas fa-leaf text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">Çevre Dostu</h4>
+                                    <p class="text-gray-600 text-sm">Kimyasal kullanmadan hijyen sağlar</p>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#iletisim" class="btn-primary bg-teal-600 hover:bg-teal-700">
+                            <i class="fas fa-file-invoice-dollar mr-2"></i>Teklif Alın
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Özellikler -->
+        <section id="ozellikler" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="section-title">Neden Alpium.tech?</h2>
+                <p class="section-subtitle">
+                    Ürünlerimizi rakiplerinden ayıran benzersiz özellikler ve avantajlar
+                </p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-medal text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Üstün Kalite</h3>
+                                <p class="text-gray-600">Tüm ürünlerimiz uluslararası kalite standartlarına uygun olarak üretilir ve sıkı testlerden geçer.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-headset text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">7/24 Destek</h3>
+                                <p class="text-gray-600">Uzman ekibimiz her türlü soru ve sorununuz için haftanın 7 günü yanınızda.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-tools text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Kurulum & Eğitim</h3>
+                                <p class="text-gray-600">Tüm ürünlerimiz için profesyonel kurulum ve kullanım eğitimi sağlıyoruz.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-sync-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Esnek Ödeme Seçenekleri</h3>
+                                <p class="text-gray-600">Peşin veya taksitle ödeme seçenekleri ve kurumsal özel çözümler.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-file-contract text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Uzun Garanti</h3>
+                                <p class="text-gray-600">Tüm ürünlerimiz için sektördeki en uzun garanti sürelerini sunuyoruz.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card p-6">
+                        <div class="flex items-start">
+                            <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4">
+                                <i class="fas fa-chart-line text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-semibold text-gray-800 mb-2">Sürekli İyileştirme</h3>
+                                <p class="text-gray-600">Ürünlerimizi düzenli olarak güncelliyor ve geliştiriyoruz.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Müşteri Yorumları -->
+        <section class="py-20 bg-gradient-to-br from-blue-50 to-teal-50">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+                <p class="section-subtitle">
+                    Alpium.tech çözümlerini deneyimleyen müşterilerimizin geri bildirimleri
+                </p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Ayşe K." class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Ayşe K.</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Pilates stüdyom için Alpium.tech'in egzersiz aletlerini kullanıyoruz. Hem dayanıklılık hem de ergonomi açısından piyasadaki en iyi ürünler. Müşterilerim çok memnun!"
+                        </p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Mehmet T." class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Mehmet T.</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Mağazamızda mesafeRAY cihazını kullanmaya başladıktan sonra müşterilerimizin güveni arttı. Hijyen konusundaki endişelerimiz tamamen ortadan kalktı."
+                        </p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="flex items-center mb-4">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Zeynep A." class="w-12 h-12 rounded-full mr-4">
+                            <div>
+                                <h4 class="font-semibold text-gray-800">Zeynep A.</h4>
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 italic">
+                            "Evde kullanmak için Alpium pilates seti aldım. Hem tasarımı hem kalitesi mükemmel. Danışmanlık hizmeti sayesinde doğru egzersiz tekniklerini öğrendim."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kurucumuz Bölümü -->
+        <section id="kurucumuz" class="py-20 bg-white">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row items-center gap-12">
+                    <div class="md:w-2/5 text-center">
+                        <div class="relative inline-block">
+                            <img src="hatice.png" alt="Kurucu Hatice B. Önal" class="rounded-2xl shadow-xl w-full max-w-md mx-auto">
+                            <div class="absolute -bottom-4 -right-4 bg-blue-600 text-white py-2 px-6 rounded-lg shadow-lg">
+                                <p class="font-bold">Hatice B. Önal</p>
+                                <p class="text-sm">Kurucu & CEO</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-3/5">
+                        <span class="text-blue-600 font-semibold uppercase tracking-wider">ŞİRKETİMİZİN VİZYONERİ</span>
+                        <h3 class="text-3xl md:text-4xl font-bold text-gray-800 mt-2 mb-6">Kurucumuz: Hatice B. Önal</h3>
+                        <blockquote class="text-gray-600 mb-6 text-lg italic border-l-4 border-blue-600 pl-6 py-2">
+                            "Benim için sağlık, sadece bir hedef değil, bir yaşam biçimidir. Alpium.tech'i kurarken hayalim, spor akademisinde edindiğim bilimsel bilgiyi ve spora olan tutkumu, herkesin erişebileceği yenilikçi teknolojilerle birleştirmekti."
+                        </blockquote>
+                        <p class="text-gray-600 mb-6">
+                            Spor akademisi mezunu olan Hatice B. Önal, kariyerini insan hareketini ve sağlığını iyileştirmeye adamıştır. Onun liderliğinde Alpium.tech, sadece ürün satan bir firma değil, aynı zamanda daha sağlıklı bir toplum için çalışan bir inovasyon merkezidir.
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Spor Bilimleri Uzmanı</span>
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">İnovasyon Lideri</span>
+                            <span class="bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">Sağlık Girişimcisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İletişim Bölümü -->
+        <section id="iletisim" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-4 sm:px-6">
+                <h2 class="section-title">Bize Ulaşın</h2>
+                <p class="section-subtitle">
+                    Ürünlerimiz, danışmanlık hizmetlerimiz veya iş birlikleri hakkında bilgi almak için bizimle iletişime geçmekten çekinmeyin.
+                </p>
+                
+                <div class="flex flex-col lg:flex-row gap-12">
+                    <div class="lg:w-1/2">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">Mesaj Gönderin</h3>
+                            <form>
+                                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                                    <div>
+                                        <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Adınız Soyadınız</label>
+                                        <input type="text" id="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Adınız ve soyadınız">
+                                    </div>
+                                    <div>
+                                        <label for="email" class="block text-sm font-medium text-gray-700 mb-2">E-posta Adresiniz</label>
+                                        <input type="email" id="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="email@adresiniz.com">
+                                    </div>
+                                </div>
+                                <div class="mb-6">
+                                    <label for="subject" class="block text-sm font-medium text-gray-700 mb-2">Konu</label>
+                                    <input type="text" id="subject" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Mesaj konusu">
+                                </div>
+                                <div class="mb-6">
+                                    <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Mesajınız</label>
+                                    <textarea id="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500" placeholder="Mesajınızı buraya yazın..."></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary w-full py-4 text-lg">
+                                    <i class="fas fa-paper-plane mr-2"></i>Mesajı Gönder
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <div class="bg-white p-8 rounded-2xl shadow-xl h-full">
+                            <h3 class="text-2xl font-bold text-gray-800 mb-6">İletişim Bilgileri</h3>
+                            
+                            <div class="space-y-6 mb-8">
+                                <div class="flex">
+                                    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4 flex-shrink-0">
+                                        <i class="fas fa-map-marker-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Adres</h4>
+                                        <p class="text-gray-600">Feyiz Sokak No 3/A, <br>34680 Üsküdar/Istanbul</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex">
+                                    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4 flex-shrink-0">
+                                        <i class="fas fa-phone-alt text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Telefon</h4>
+                                        <p class="text-gray-600">+90(0)216/4601720</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex">
+                                    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4 flex-shrink-0">
+                                        <i class="fas fa-envelope text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">E-posta</h4>
+                                        <p class="text-gray-600">info@alpium.tech</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex">
+                                    <div class="bg-blue-100 text-blue-600 p-3 rounded-lg mr-4 flex-shrink-0">
+                                        <i class="fas fa-clock text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800 mb-1">Çalışma Saatleri</h4>
+                                        <p class="text-gray-600">Pazartesi - Cuma: 09:00 - 18:00</p>
+                                        <p class="text-gray-600">Cumartesi: 10:00 - 16:00</p>
+                                        <p class="text-gray-600">Pazar: Kapalı</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-8">
+                                <h4 class="font-semibold text-gray-800 mb-4">Sosyal Medya</h4>
+                                <div class="flex space-x-4">
+                                    <a href="#" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="#" class="w-12 h-12 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center hover:bg-blue-600 hover:text-white transition">
+                                        <i class="fab fa-youtube"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div>
+  <h4 class="font-semibold text-gray-800 mb-4">Konumumuz</h4>
+  <div class="rounded-xl overflow-hidden w-full h-64">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3008.8706973715734!2d29.060334990868544!3d41.0499566429815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cac9c968e7ad3b%3A0xa9f1f2a650e7c6c!2zR8O8emVsdGVwZSwgRmV5aXogU2suLCAzNDY4MCDDnHNrw7xkYXIvxLBzdGFuYnVs!5e0!3m2!1sen!2str!4v1755584162634!5m2!1sen!2str" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <div>
+                    <div class="text-2xl font-bold mb-4">
+                        <a href="#" class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center mr-2">
+                                <i class="fas fa-heartbeat text-white text-xl"></i>
+                            </div>
+                            <span>Alpium<span class="text-blue-400">.tech</span></span>
+                        </a>
+                    </div>
+                    <p class="text-gray-400 mb-6">
+                        Sağlıklı yaşam için inovasyon ve teknolojiyi bir araya getiriyoruz. Spor, sağlık ve hijyen alanlarında geleceği şekillendiriyoruz.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Hızlı Linkler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#hakkimizda" class="text-gray-400 hover:text-white transition">Hakkımızda</a></li>
+                        <li><a href="#urunler" class="text-gray-400 hover:text-white transition">Ürünlerimiz</a></li>
+                        <li><a href="#ozellikler" class="text-gray-400 hover:text-white transition">Özellikler</a></li>
+                        <li><a href="#kurucumuz" class="text-gray-400 hover:text-white transition">Kurucumuz</a></li>
+                        <li><a href="#iletisim" class="text-gray-400 hover:text-white transition">İletişim</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Ürünler</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Pilates Aletleri</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Egzersiz Ekipmanları</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">mesafeRAY Dezenfeksiyon</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kişisel Danışmanlık</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kurumsal Çözümler</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Bülten Aboneliği</h4>
+                    <p class="text-gray-400 mb-4">
+                        Yeniliklerimizden ve kampanyalarımızdan haberdar olmak için e-bültenimize kaydolun.
+                    </p>
+                    <form class="flex">
+                        <input type="email" placeholder="E-posta adresiniz" class="px-4 py-3 w-full rounded-l-lg focus:outline-none text-gray-800">
+                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 px-4 rounded-r-lg">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-700 text-center text-gray-500 text-sm">
+                <p>&copy; 2025 Alpium.tech. Tüm hakları saklıdır. | <a href="#" class="hover:text-white transition">Gizlilik Politikası</a> | <a href="#" class="hover:text-white transition">Kullanım Şartları</a></p>
+                <p class="mt-2">Feyiz Sokak No 3/A, 34680 Üsküdar/Istanbul | Tel: +90(0)216/4601720</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobil menü butonu işlevselliği
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Sayfa içi linklere tıklandığında menüyü kapat
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Header'ın scroll olunca arkaplanını değiştirme
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+                header.classList.remove('shadow-sm');
+            } else {
+                header.classList.add('shadow-sm');
+                header.classList.remove('shadow-lg');
+            }
+        });
+        
+        // Form gönderimi
+        const contactForm = document.querySelector('form');
+        if(contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Burada form verilerini işleme koyabilirsiniz
+                alert('Mesajınız başarıyla gönderildi! En kısa sürede size dönüş yapacağız.');
+                contactForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
